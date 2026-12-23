@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Brand colours, fonts and radius are tokens in `src/styles.css`; components use the semantic classes (`bg-navy`, `bg-success`, `text-primary`...) and never hex values. Why: one palette shared with Figma.
+- Logo files live in `public/brand/` and are rendered only through `src/components/Logo.tsx`. Why: the logo must never be redrawn or recoloured.
+- The signed-in role is read through `src/lib/session.ts`; menus come from `src/components/nav.ts`, and the pathless layouts `_user.tsx` / `_admin.tsx` guard their pages and send others to `/not-allowed`. Why: one place decides who sees what.
+- Currency, date format and limits come from `src/lib/config.ts`; form rules from `src/lib/validation.ts` (tested in `src/test/`). Why: SRS values change in one place.

@@ -10,33 +10,176 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/_admin'
+import { Route as UserRouteImport } from './routes/_user'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as NotAllowedRouteImport } from './routes/not-allowed'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as UserAccountRouteImport } from './routes/_user/account'
+import { Route as UserBookRouteImport } from './routes/_user/book'
+import { Route as UserTicketsRouteImport } from './routes/_user/tickets'
+import { Route as AdminAdminIndexRouteImport } from './routes/_admin/admin/index'
+import { Route as AdminAdminRechargeRouteImport } from './routes/_admin/admin/recharge'
+import { Route as AdminAdminReportsRouteImport } from './routes/_admin/admin/reports'
+import { Route as AdminAdminStationsRouteImport } from './routes/_admin/admin/stations'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/_admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserRoute = UserRouteImport.update({
+  id: '/_user',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotAllowedRoute = NotAllowedRouteImport.update({
+  id: '/not-allowed',
+  path: '/not-allowed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserAccountRoute = UserAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => UserRoute,
+} as any)
+const UserBookRoute = UserBookRouteImport.update({
+  id: '/book',
+  path: '/book',
+  getParentRoute: () => UserRoute,
+} as any)
+const UserTicketsRoute = UserTicketsRouteImport.update({
+  id: '/tickets',
+  path: '/tickets',
+  getParentRoute: () => UserRoute,
+} as any)
+const AdminAdminIndexRoute = AdminAdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminRechargeRoute = AdminAdminRechargeRouteImport.update({
+  id: '/admin/recharge',
+  path: '/admin/recharge',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminReportsRoute = AdminAdminReportsRouteImport.update({
+  id: '/admin/reports',
+  path: '/admin/reports',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminStationsRoute = AdminAdminStationsRouteImport.update({
+  id: '/admin/stations',
+  path: '/admin/stations',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/not-allowed': typeof NotAllowedRoute
+  '/register': typeof RegisterRoute
+  '/account': typeof UserAccountRoute
+  '/book': typeof UserBookRoute
+  '/tickets': typeof UserTicketsRoute
+  '/admin/recharge': typeof AdminAdminRechargeRoute
+  '/admin/reports': typeof AdminAdminReportsRoute
+  '/admin/stations': typeof AdminAdminStationsRoute
+  '/admin/': typeof AdminAdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/not-allowed': typeof NotAllowedRoute
+  '/register': typeof RegisterRoute
+  '/account': typeof UserAccountRoute
+  '/book': typeof UserBookRoute
+  '/tickets': typeof UserTicketsRoute
+  '/admin/recharge': typeof AdminAdminRechargeRoute
+  '/admin/reports': typeof AdminAdminReportsRoute
+  '/admin/stations': typeof AdminAdminStationsRoute
+  '/admin': typeof AdminAdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_admin': typeof AdminRouteWithChildren
+  '/_user': typeof UserRouteWithChildren
+  '/login': typeof LoginRoute
+  '/not-allowed': typeof NotAllowedRoute
+  '/register': typeof RegisterRoute
+  '/_user/account': typeof UserAccountRoute
+  '/_user/book': typeof UserBookRoute
+  '/_user/tickets': typeof UserTicketsRoute
+  '/_admin/admin/recharge': typeof AdminAdminRechargeRoute
+  '/_admin/admin/reports': typeof AdminAdminReportsRoute
+  '/_admin/admin/stations': typeof AdminAdminStationsRoute
+  '/_admin/admin/': typeof AdminAdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/not-allowed'
+    | '/register'
+    | '/account'
+    | '/book'
+    | '/tickets'
+    | '/admin/recharge'
+    | '/admin/reports'
+    | '/admin/stations'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/not-allowed'
+    | '/register'
+    | '/account'
+    | '/book'
+    | '/tickets'
+    | '/admin/recharge'
+    | '/admin/reports'
+    | '/admin/stations'
+    | '/admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/_admin'
+    | '/_user'
+    | '/login'
+    | '/not-allowed'
+    | '/register'
+    | '/_user/account'
+    | '/_user/book'
+    | '/_user/tickets'
+    | '/_admin/admin/recharge'
+    | '/_admin/admin/reports'
+    | '/_admin/admin/stations'
+    | '/_admin/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  UserRoute: typeof UserRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  NotAllowedRoute: typeof NotAllowedRoute
+  RegisterRoute: typeof RegisterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +191,130 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_admin': {
+      id: '/_admin'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_user': {
+      id: '/_user'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof UserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/not-allowed': {
+      id: '/not-allowed'
+      path: '/not-allowed'
+      fullPath: '/not-allowed'
+      preLoaderRoute: typeof NotAllowedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_user/account': {
+      id: '/_user/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof UserAccountRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/_user/book': {
+      id: '/_user/book'
+      path: '/book'
+      fullPath: '/book'
+      preLoaderRoute: typeof UserBookRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/_user/tickets': {
+      id: '/_user/tickets'
+      path: '/tickets'
+      fullPath: '/tickets'
+      preLoaderRoute: typeof UserTicketsRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/_admin/admin/': {
+      id: '/_admin/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminAdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin/recharge': {
+      id: '/_admin/admin/recharge'
+      path: '/admin/recharge'
+      fullPath: '/admin/recharge'
+      preLoaderRoute: typeof AdminAdminRechargeRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin/reports': {
+      id: '/_admin/admin/reports'
+      path: '/admin/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminAdminReportsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin/stations': {
+      id: '/_admin/admin/stations'
+      path: '/admin/stations'
+      fullPath: '/admin/stations'
+      preLoaderRoute: typeof AdminAdminStationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminAdminRechargeRoute: typeof AdminAdminRechargeRoute
+  AdminAdminReportsRoute: typeof AdminAdminReportsRoute
+  AdminAdminStationsRoute: typeof AdminAdminStationsRoute
+  AdminAdminIndexRoute: typeof AdminAdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAdminRechargeRoute: AdminAdminRechargeRoute,
+  AdminAdminReportsRoute: AdminAdminReportsRoute,
+  AdminAdminStationsRoute: AdminAdminStationsRoute,
+  AdminAdminIndexRoute: AdminAdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface UserRouteChildren {
+  UserAccountRoute: typeof UserAccountRoute
+  UserBookRoute: typeof UserBookRoute
+  UserTicketsRoute: typeof UserTicketsRoute
+}
+
+const UserRouteChildren: UserRouteChildren = {
+  UserAccountRoute: UserAccountRoute,
+  UserBookRoute: UserBookRoute,
+  UserTicketsRoute: UserTicketsRoute,
+}
+
+const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  UserRoute: UserRouteWithChildren,
+  LoginRoute: LoginRoute,
+  NotAllowedRoute: NotAllowedRoute,
+  RegisterRoute: RegisterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
