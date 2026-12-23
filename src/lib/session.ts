@@ -1,17 +1,14 @@
 export type Role = "user" | "admin";
 
-export interface Session {
-  role: Role | null;
+/** The signed-in person as the server knows them. The role never comes from the browser. */
+export interface Me {
+  role: Role;
   fullName: string;
+  email: string;
   balance: number;
 }
 
-const SIGNED_OUT: Session = { role: null, fullName: "", balance: 0 };
-
-/**
- * The signed-in person. Sign-in is not connected yet, so everyone is a visitor;
- * the app shell and the page guards already read the role from here.
- */
-export function getSession(): Session {
-  return SIGNED_OUT;
+/** Name to show for a person, falling back to their e-mail. */
+export function displayName(me: Me): string {
+  return me.fullName || me.email;
 }

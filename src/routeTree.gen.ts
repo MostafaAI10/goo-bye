@@ -15,13 +15,17 @@ import { Route as UserRouteImport } from './routes/_user'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NotAllowedRouteImport } from './routes/not-allowed'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as StartRouteImport } from './routes/start'
+import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as UserAccountRouteImport } from './routes/_user/account'
 import { Route as UserBookRouteImport } from './routes/_user/book'
-import { Route as UserTicketsRouteImport } from './routes/_user/tickets'
 import { Route as AdminAdminIndexRouteImport } from './routes/_admin/admin/index'
 import { Route as AdminAdminRechargeRouteImport } from './routes/_admin/admin/recharge'
 import { Route as AdminAdminReportsRouteImport } from './routes/_admin/admin/reports'
 import { Route as AdminAdminStationsRouteImport } from './routes/_admin/admin/stations'
+import { Route as UserTicketsIndexRouteImport } from './routes/_user/tickets/index'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
+import { Route as UserTicketsIdReceiptRouteImport } from './routes/_user/tickets/$id.receipt'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -51,6 +55,16 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StartRoute = StartRouteImport.update({
+  id: '/start',
+  path: '/start',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UserAccountRoute = UserAccountRouteImport.update({
   id: '/account',
   path: '/account',
@@ -59,11 +73,6 @@ const UserAccountRoute = UserAccountRouteImport.update({
 const UserBookRoute = UserBookRouteImport.update({
   id: '/book',
   path: '/book',
-  getParentRoute: () => UserRoute,
-} as any)
-const UserTicketsRoute = UserTicketsRouteImport.update({
-  id: '/tickets',
-  path: '/tickets',
   getParentRoute: () => UserRoute,
 } as any)
 const AdminAdminIndexRoute = AdminAdminIndexRouteImport.update({
@@ -86,32 +95,55 @@ const AdminAdminStationsRoute = AdminAdminStationsRouteImport.update({
   path: '/admin/stations',
   getParentRoute: () => AdminRoute,
 } as any)
+const UserTicketsIndexRoute = UserTicketsIndexRouteImport.update({
+  id: '/tickets/',
+  path: '/tickets/',
+  getParentRoute: () => UserRoute,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserTicketsIdReceiptRoute = UserTicketsIdReceiptRouteImport.update({
+  id: '/tickets/$id/receipt',
+  path: '/tickets/$id/receipt',
+  getParentRoute: () => UserRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/not-allowed': typeof NotAllowedRoute
   '/register': typeof RegisterRoute
+  '/start': typeof StartRoute
+  '/welcome': typeof WelcomeRoute
   '/account': typeof UserAccountRoute
   '/book': typeof UserBookRoute
-  '/tickets': typeof UserTicketsRoute
   '/admin/recharge': typeof AdminAdminRechargeRoute
   '/admin/reports': typeof AdminAdminReportsRoute
   '/admin/stations': typeof AdminAdminStationsRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/admin/': typeof AdminAdminIndexRoute
+  '/tickets/': typeof UserTicketsIndexRoute
+  '/tickets/$id/receipt': typeof UserTicketsIdReceiptRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/not-allowed': typeof NotAllowedRoute
   '/register': typeof RegisterRoute
+  '/start': typeof StartRoute
+  '/welcome': typeof WelcomeRoute
   '/account': typeof UserAccountRoute
   '/book': typeof UserBookRoute
-  '/tickets': typeof UserTicketsRoute
   '/admin/recharge': typeof AdminAdminRechargeRoute
   '/admin/reports': typeof AdminAdminReportsRoute
   '/admin/stations': typeof AdminAdminStationsRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/admin': typeof AdminAdminIndexRoute
+  '/tickets': typeof UserTicketsIndexRoute
+  '/tickets/$id/receipt': typeof UserTicketsIdReceiptRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -121,13 +153,17 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/not-allowed': typeof NotAllowedRoute
   '/register': typeof RegisterRoute
+  '/start': typeof StartRoute
+  '/welcome': typeof WelcomeRoute
   '/_user/account': typeof UserAccountRoute
   '/_user/book': typeof UserBookRoute
-  '/_user/tickets': typeof UserTicketsRoute
   '/_admin/admin/recharge': typeof AdminAdminRechargeRoute
   '/_admin/admin/reports': typeof AdminAdminReportsRoute
   '/_admin/admin/stations': typeof AdminAdminStationsRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/_admin/admin/': typeof AdminAdminIndexRoute
+  '/_user/tickets/': typeof UserTicketsIndexRoute
+  '/_user/tickets/$id/receipt': typeof UserTicketsIdReceiptRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -136,26 +172,34 @@ export interface FileRouteTypes {
     | '/login'
     | '/not-allowed'
     | '/register'
+    | '/start'
+    | '/welcome'
     | '/account'
     | '/book'
-    | '/tickets'
     | '/admin/recharge'
     | '/admin/reports'
     | '/admin/stations'
+    | '/api/auth/$'
     | '/admin/'
+    | '/tickets/'
+    | '/tickets/$id/receipt'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
     | '/not-allowed'
     | '/register'
+    | '/start'
+    | '/welcome'
     | '/account'
     | '/book'
-    | '/tickets'
     | '/admin/recharge'
     | '/admin/reports'
     | '/admin/stations'
+    | '/api/auth/$'
     | '/admin'
+    | '/tickets'
+    | '/tickets/$id/receipt'
   id:
     | '__root__'
     | '/'
@@ -164,13 +208,17 @@ export interface FileRouteTypes {
     | '/login'
     | '/not-allowed'
     | '/register'
+    | '/start'
+    | '/welcome'
     | '/_user/account'
     | '/_user/book'
-    | '/_user/tickets'
     | '/_admin/admin/recharge'
     | '/_admin/admin/reports'
     | '/_admin/admin/stations'
+    | '/api/auth/$'
     | '/_admin/admin/'
+    | '/_user/tickets/'
+    | '/_user/tickets/$id/receipt'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -180,6 +228,9 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   NotAllowedRoute: typeof NotAllowedRoute
   RegisterRoute: typeof RegisterRoute
+  StartRoute: typeof StartRoute
+  WelcomeRoute: typeof WelcomeRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -226,6 +277,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/start': {
+      id: '/start'
+      path: '/start'
+      fullPath: '/start'
+      preLoaderRoute: typeof StartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_user/account': {
       id: '/_user/account'
       path: '/account'
@@ -238,13 +303,6 @@ declare module '@tanstack/react-router' {
       path: '/book'
       fullPath: '/book'
       preLoaderRoute: typeof UserBookRouteImport
-      parentRoute: typeof UserRoute
-    }
-    '/_user/tickets': {
-      id: '/_user/tickets'
-      path: '/tickets'
-      fullPath: '/tickets'
-      preLoaderRoute: typeof UserTicketsRouteImport
       parentRoute: typeof UserRoute
     }
     '/_admin/admin/': {
@@ -275,6 +333,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdminStationsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_user/tickets/': {
+      id: '/_user/tickets/'
+      path: '/tickets'
+      fullPath: '/tickets/'
+      preLoaderRoute: typeof UserTicketsIndexRouteImport
+      parentRoute: typeof UserRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_user/tickets/$id/receipt': {
+      id: '/_user/tickets/$id/receipt'
+      path: '/tickets/$id/receipt'
+      fullPath: '/tickets/$id/receipt'
+      preLoaderRoute: typeof UserTicketsIdReceiptRouteImport
+      parentRoute: typeof UserRoute
+    }
   }
 }
 
@@ -297,13 +376,15 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 interface UserRouteChildren {
   UserAccountRoute: typeof UserAccountRoute
   UserBookRoute: typeof UserBookRoute
-  UserTicketsRoute: typeof UserTicketsRoute
+  UserTicketsIndexRoute: typeof UserTicketsIndexRoute
+  UserTicketsIdReceiptRoute: typeof UserTicketsIdReceiptRoute
 }
 
 const UserRouteChildren: UserRouteChildren = {
   UserAccountRoute: UserAccountRoute,
   UserBookRoute: UserBookRoute,
-  UserTicketsRoute: UserTicketsRoute,
+  UserTicketsIndexRoute: UserTicketsIndexRoute,
+  UserTicketsIdReceiptRoute: UserTicketsIdReceiptRoute,
 }
 
 const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
@@ -315,6 +396,9 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   NotAllowedRoute: NotAllowedRoute,
   RegisterRoute: RegisterRoute,
+  StartRoute: StartRoute,
+  WelcomeRoute: WelcomeRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

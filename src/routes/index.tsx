@@ -13,7 +13,6 @@ import { AppHeader } from "@/components/AppHeader";
 import { RouteLines } from "@/components/RouteLines";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
-import { getSession } from "@/lib/session";
 
 const DESCRIPTION =
   "Book your local train ticket in under a minute: choose your stations, confirm the price and print your receipt.";
@@ -126,9 +125,10 @@ function HeroTicket() {
 }
 
 function Index() {
+  const { me } = Route.useRouteContext();
   return (
     <div className="flex min-h-screen flex-col">
-      <AppHeader session={getSession()} />
+      <AppHeader me={me} />
 
       <main className="flex-1">
         <section className="relative overflow-hidden bg-navy text-navy-foreground">
@@ -146,15 +146,26 @@ function Index() {
                 queue at the counter.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild size="lg">
-                  <Link to="/register">
-                    Get started
-                    <ArrowRight aria-hidden="true" strokeWidth={1.5} />
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="on-dark">
-                  <Link to="/login">Log in</Link>
-                </Button>
+                {me ? (
+                  <Button asChild size="lg">
+                    <Link to="/start">
+                      {me.role === "admin" ? "Open admin dashboard" : "Book a ticket"}
+                      <ArrowRight aria-hidden="true" strokeWidth={1.5} />
+                    </Link>
+                  </Button>
+                ) : (
+                  <>
+                    <Button asChild size="lg">
+                      <Link to="/register">
+                        Get started
+                        <ArrowRight aria-hidden="true" strokeWidth={1.5} />
+                      </Link>
+                    </Button>
+                    <Button asChild size="lg" variant="on-dark">
+                      <Link to="/login">Log in</Link>
+                    </Button>
+                  </>
+                )}
               </div>
             </div>
             <HeroTicket />
@@ -200,6 +211,7 @@ function Index() {
           </div>
         </section>
 
+        {me ? null : (
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-6 rounded-xl bg-primary p-8 text-primary-foreground md:flex-row md:items-center">
             <div>
@@ -213,9 +225,10 @@ function Index() {
             </Button>
           </div>
         </section>
+        )}
       </main>
 
-      <SiteFooter />
+      <SiteFooter signedIn={me !== null} />
     </div>
   );
 }

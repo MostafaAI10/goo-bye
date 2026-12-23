@@ -8,10 +8,10 @@ interface AuthLayoutProps {
   title: string;
   subtitle: string;
   children: ReactNode;
-  footer: ReactNode;
+  footer?: ReactNode;
 }
 
-/** Shared frame for Register and Log in: navy brand panel beside the form card. */
+/** Shared frame for Register, Log in and Welcome: navy brand panel beside the form card. */
 export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProps) {
   return (
     <div className="grid min-h-screen lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -45,7 +45,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           <p className="mt-2 text-muted-foreground">{subtitle}</p>
           <div className="mt-8">{children}</div>
         </div>
-        <p className="mt-6 text-center text-muted-foreground">{footer}</p>
+        {footer ? <p className="mt-6 text-center text-muted-foreground">{footer}</p> : null}
       </main>
     </div>
   );

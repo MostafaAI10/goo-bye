@@ -19,14 +19,19 @@ export const Route = createFileRoute("/not-allowed")({
 });
 
 function NotAllowedPage() {
+  const { me } = Route.useRouteContext();
   return (
     <MessagePage
       title="Not allowed"
-      description="This page isn't available for your account. Log in with an account that can open it, or go back to the home page."
+      description={
+        me
+          ? "This page isn't available for your account. Go back to the pages you can use."
+          : "You need to log in with an account that can open this page."
+      }
       actions={
         <>
           <Button asChild>
-            <Link to="/login">Log in</Link>
+            {me ? <Link to="/start">Go to my pages</Link> : <Link to="/login">Log in</Link>}
           </Button>
           <Button asChild variant="on-dark">
             <Link to="/">Back to home</Link>

@@ -1,16 +1,20 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Info } from "lucide-react";
+import { createFileRoute, Link, redirect, useRouter } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
 import { AuthLayout, authLink } from "@/components/AuthLayout";
 import { Field } from "@/components/Field";
-import { PasswordToggle } from "@/components/PasswordToggle";
+import { Notice } from "@/components/Notice";
 import { Button } from "@/components/ui/button";
+import { lovable } from "@/integrations/lovable-client";
+import { pendingName } from "@/lib/pending-name";
 import { validateRegister, type FieldErrors, type RegisterInput } from "@/lib/validation";
 
 const DESCRIPTION = "Create your Goo bye account to book local train tickets from your prepaid balance.";
 
 export const Route = createFileRoute("/register")({
+  beforeLoad: ({ context }) => {
+    if (context.me) throw redirect({ to: "/start" });
+  },
   head: () => ({
     meta: [
       { title: "Create your account | Goo bye" },
@@ -25,23 +29,41 @@ export const Route = createFileRoute("/register")({
 });
 
 function RegisterPage() {
-  const [values, setValues] = useState<RegisterInput>({ fullName: "", email: "", password: "" });
+  const router = useRouter();
+  const [values, setValues] = useState<RegisterInput>({ fullName: "", email: "" });
   const [errors, setErrors] = useState<FieldErrors<keyof RegisterInput>>({});
-  const [showPassword, setShowPassword] = useState(false);
-  const [checked, setChecked] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
-  const update = (key: keyof RegisterInput, value: string) => {
+  const update = (key: keyof RegisterInput, value: string) =>
     setValues((prev) => ({ ...prev, [key]: value }));
-    setChecked(false);
-  };
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const found = validateRegister(values);
     setErrors(found);
-    setChecked(Object.keys(found).length === 0);
-    const first = (["fullName", "email", "password"] as const).find((key) => found[key]);
-    if (first) document.getElementById(first)?.focus();
+    setFailure(null);
+    const first = (["fullName", "email"] as const).find((key) => found[key]);
+    if (first) {
+      document.getElementById(first)?.focus();
+      return;
+    }
+    pendingName.save(values.fullName.trim());
+    setBusy(true);
+    void lovable.auth
+      .signUp({
+        callbackURL: "/start",
+        newUserCallbackURL: "/welcome",
+        errorCallbackURL: "/login",
+        loginMethod: "email",
+        loginHint: values.email.trim(),
+        locale: "en",
+      })
+      .then(({ error }) => {
+        setBusy(false);
+        if (!error) void router.invalidate();
+        else if (error.name !== "AbortError") setFailure(error.message);
+      });
   };
 
   return (
@@ -57,6 +79,11 @@ function RegisterPage() {
         </>
       }
     >
+      {failure ? (
+        <Notice tone="error" title="Your account wasn't created" className="mb-6">
+          {failure}
+        </Notice>
+      ) : null}
       <form noValidate onSubmit={onSubmit} className="space-y-5">
         <Field
           id="fullName"
@@ -76,33 +103,11 @@ function RegisterPage() {
           value={values.email}
           onChange={(e) => update("email", e.target.value)}
           error={errors.email}
+          hint="You'll choose your password on the next, secure step."
         />
-        <Field
-          id="password"
-          label="Password"
-          type={showPassword ? "text" : "password"}
-          autoComplete="new-password"
-          value={values.password}
-          onChange={(e) => update("password", e.target.value)}
-          error={errors.password}
-          hint="At least 8 characters, including a letter and a digit."
-          trailing={
-            <PasswordToggle shown={showPassword} onToggle={() => setShowPassword((s) => !s)} />
-          }
-        />
-        <Button type="submit" size="lg" className="w-full">
+        <Button type="submit" size="lg" className="w-full" aria-busy={busy}>
           Create account
         </Button>
-        <div role="status" aria-live="polite">
-          {checked ? (
-            <p className="flex items-start gap-2 rounded-lg border border-input bg-secondary p-4 text-sm">
-              <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={1.5} />
-              <span>
-                Your details look good. Accounts are not switched on yet, so nothing was saved.
-              </span>
-            </p>
-          ) : null}
-        </div>
       </form>
     </AuthLayout>
   );

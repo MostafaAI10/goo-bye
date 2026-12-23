@@ -182,7 +182,16 @@
     letter-spacing: -0.02em;
   }
 
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
   @media print {
+    * {
+      print-color-adjust: exact;
+    }
+
     body {
       background-color: white;
     }

@@ -4,10 +4,10 @@ import type { ReactNode } from "react";
 import { UserMenu } from "@/components/AppHeader";
 import { Logo } from "@/components/Logo";
 import { ADMIN_NAV } from "@/components/nav";
-import type { Session } from "@/lib/session";
+import type { Me } from "@/lib/session";
 
 /** Admin area: navy sidebar on wide screens, a scrolling navy menu bar on small ones. */
-export function AdminShell({ session, children }: { session: Session; children: ReactNode }) {
+export function AdminShell({ me, children }: { me: Me; children: ReactNode }) {
   return (
     <div className="min-h-screen md:grid md:grid-cols-[16rem_minmax(0,1fr)]">
       <aside className="bg-sidebar text-sidebar-foreground md:sticky md:top-0 md:h-screen print:hidden">
@@ -45,7 +45,7 @@ export function AdminShell({ session, children }: { session: Session; children: 
           <span className="rounded-full bg-navy px-3 py-1 text-xs font-semibold text-navy-foreground">
             Admin
           </span>
-          <UserMenu session={session} />
+          <UserMenu me={me} />
         </header>
         <main className="px-4 py-8 sm:px-8">{children}</main>
       </div>

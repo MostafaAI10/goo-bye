@@ -1,60 +1,86 @@
-import { Link } from "@tanstack/react-router";
-import { ChevronDown, LogOut } from "lucide-react";
+import { ManageAccountButton, SignOutButton } from "@lovable.dev/lovable-auth-js";
+import { Link, useRouter } from "@tanstack/react-router";
+import { ChevronDown, LogOut, Settings } from "lucide-react";
+import { useState } from "react";
 
 import { Logo } from "@/components/Logo";
 import { USER_NAV } from "@/components/nav";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { lovable } from "@/integrations/lovable-client";
 import { formatMoney } from "@/lib/config";
-import type { Session } from "@/lib/session";
+import { displayName, type Me } from "@/lib/session";
 
 const navLink =
   "rounded-lg px-3 py-2 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
 export function BalancePill({ balance }: { balance: number }) {
   return (
-    <span className="inline-flex items-center rounded-full bg-success px-3 py-1 text-sm font-semibold tabular-nums text-success-foreground">
+    <span className="inline-flex shrink-0 items-center rounded-full bg-success px-3 py-1 text-sm font-semibold tabular-nums text-success-foreground">
       <span className="sr-only">Current balance: </span>
       {formatMoney(balance)}
     </span>
   );
 }
 
-export function UserMenu({ session }: { session: Session }) {
+export function UserMenu({ me }: { me: Me }) {
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="max-w-40">
-          <span className="truncate">{session.fullName}</span>
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button variant="ghost" size="sm" className="max-w-44 min-w-0">
+          <span className="truncate">{displayName(me)}</span>
           <ChevronDown aria-hidden="true" strokeWidth={1.5} />
         </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel className="truncate">{session.fullName}</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem>
-          <LogOut aria-hidden="true" strokeWidth={1.5} />
-          Log out
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-64 rounded-xl p-3">
+        <p className="truncate px-2 text-sm font-semibold">{displayName(me)}</p>
+        {me.fullName && me.email ? (
+          <p className="truncate px-2 text-sm text-muted-foreground">{me.email}</p>
+        ) : null}
+        <div className="mt-3 flex flex-col gap-1 border-t border-border pt-3">
+          <ManageAccountButton
+            client={lovable.auth}
+            locale="en"
+            onError={(e) => setError(e.message)}
+          >
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              <Settings aria-hidden="true" strokeWidth={1.5} />
+              Manage account
+            </Button>
+          </ManageAccountButton>
+          <SignOutButton
+            client={lovable.auth}
+            callbackURL="/"
+            onSignedOut={() => {
+              void router.invalidate();
+            }}
+            onError={(e) => setError(e.message)}
+          >
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              <LogOut aria-hidden="true" strokeWidth={1.5} />
+              Log out
+            </Button>
+          </SignOutButton>
+          {error ? (
+            <p role="alert" className="px-2 text-sm text-destructive">
+              {error}
+            </p>
+          ) : null}
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 }
 
 /** Top bar for visitors and passengers. Admins get the sidebar layout instead. */
-export function AppHeader({ session }: { session: Session }) {
-  const isUser = session.role === "user";
+export function AppHeader({ me }: { me: Me | null }) {
+  const isUser = me?.role === "user";
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-sm print:hidden">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link
             to="/"
             className="shrink-0 rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
@@ -78,10 +104,16 @@ export function AppHeader({ session }: { session: Session }) {
             </nav>
           ) : null}
 
-          {isUser ? (
+          {me ? (
             <div className="flex min-w-0 items-center gap-2">
-              <BalancePill balance={session.balance} />
-              <UserMenu session={session} />
+              {isUser ? (
+                <BalancePill balance={me.balance} />
+              ) : (
+                <Button asChild size="sm">
+                  <Link to="/admin">Admin dashboard</Link>
+                </Button>
+              )}
+              <UserMenu me={me} />
             </div>
           ) : (
             <div className="flex items-center gap-2">
