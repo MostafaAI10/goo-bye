@@ -134,19 +134,19 @@ function Index() {
       <main className="flex-1">
         <section className="relative overflow-hidden bg-navy text-navy-foreground">
           <RouteLines />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6 lg:py-16">
-            <div>
+          <div className="relative z-10 mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:pt-14">
+            <div className="mx-auto max-w-3xl text-center">
               <p className="inline-flex rounded-full bg-success px-3 py-1 text-sm font-semibold text-success-foreground">
                 Local train tickets, online
               </p>
               <h1 className="mt-6 text-[2rem] leading-tight sm:text-5xl sm:leading-[1.1]">
                 Book your local train ticket in under a minute.
               </h1>
-              <p className="mt-6 max-w-xl text-xl text-navy-foreground/80">
+              <p className="mx-auto mt-6 max-w-xl text-xl text-navy-foreground/80">
                 Choose your stations, see the price and pay from your prepaid balance. Skip the
                 queue at the counter.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
                 {me ? (
                   <Button asChild size="lg">
                     <Link to="/start">
@@ -169,8 +169,8 @@ function Index() {
                 )}
               </div>
             </div>
-            <TrainShowcase fallback={<HeroTicket />} />
           </div>
+          <TrainShowcase fallback={<HeroTicket />} />
         </section>
 
         <section aria-labelledby="how-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
