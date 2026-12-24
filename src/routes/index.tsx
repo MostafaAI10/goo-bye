@@ -12,6 +12,7 @@ import {
 import { AppHeader } from "@/components/AppHeader";
 import { RouteLines } from "@/components/RouteLines";
 import { SiteFooter } from "@/components/SiteFooter";
+import { TrainShowcase } from "@/components/TrainShowcase";
 import { Button } from "@/components/ui/button";
 
 const DESCRIPTION =
@@ -133,19 +134,19 @@ function Index() {
       <main className="flex-1">
         <section className="relative overflow-hidden bg-navy text-navy-foreground">
           <RouteLines />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:py-24">
-            <div>
+          <div className="relative z-10 mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:pt-14">
+            <div className="mx-auto max-w-3xl text-center">
               <p className="inline-flex rounded-full bg-success px-3 py-1 text-sm font-semibold text-success-foreground">
                 Local train tickets, online
               </p>
               <h1 className="mt-6 text-[2rem] leading-tight sm:text-5xl sm:leading-[1.1]">
                 Book your local train ticket in under a minute.
               </h1>
-              <p className="mt-6 max-w-xl text-xl text-navy-foreground/80">
+              <p className="mx-auto mt-6 max-w-xl text-xl text-navy-foreground/80">
                 Choose your stations, see the price and pay from your prepaid balance. Skip the
                 queue at the counter.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
                 {me ? (
                   <Button asChild size="lg">
                     <Link to="/start">
@@ -168,8 +169,8 @@ function Index() {
                 )}
               </div>
             </div>
-            <HeroTicket />
           </div>
+          <TrainShowcase fallback={<HeroTicket />} />
         </section>
 
         <section aria-labelledby="how-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
@@ -178,7 +179,10 @@ function Index() {
           </h2>
           <ol className="mt-8 grid gap-6 md:grid-cols-3">
             {STEPS.map((step, index) => (
-              <li key={step.title} className="rounded-xl border border-border bg-card p-6">
+              <li
+                key={step.title}
+                className="reveal rounded-xl border border-border bg-card p-6 transition-[translate,box-shadow] duration-200 hover:shadow-raised motion-safe:hover:-translate-y-1"
+              >
                 <div className="flex items-center gap-3">
                   <span className="flex size-10 items-center justify-center rounded-full bg-primary font-display font-bold tabular-nums text-primary-foreground">
                     {index + 1}
@@ -199,8 +203,8 @@ function Index() {
             </h2>
             <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {FEATURES.map((feature) => (
-                <li key={feature.title}>
-                  <span className="flex size-12 items-center justify-center rounded-xl bg-success/20 text-foreground">
+                <li key={feature.title} className="reveal group">
+                  <span className="flex size-12 items-center justify-center rounded-xl bg-success/20 text-foreground transition-transform duration-200 motion-safe:group-hover:scale-110">
                     <feature.icon aria-hidden="true" className="size-6" strokeWidth={1.5} />
                   </span>
                   <h3 className="mt-4 text-base font-semibold">{feature.title}</h3>
