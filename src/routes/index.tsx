@@ -70,7 +70,7 @@ const FEATURES = [
   {
     icon: ShieldCheck,
     title: "Protected account",
-    text: "Your account locks for 15 minutes after repeated wrong passwords.",
+    text: "You sign in on a secure step, and passengers only see their own tickets.",
   },
 ];
 
