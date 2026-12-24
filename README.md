@@ -6,6 +6,9 @@ Local train ticketing: passengers book tickets from a prepaid balance and print 
 
 Built with TanStack Start, React, TypeScript, Tailwind and PostgreSQL (Lovable Cloud).
 
+[SRS-Local Train Ticketing Application V02.pdf](https://github.com/user-attachments/files/36817125/SRS-Local.Train.Ticketing.Application.V02.pdf)
+
+
 ## Run it
 
 ```sh
