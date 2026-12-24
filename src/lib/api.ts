@@ -77,14 +77,18 @@ export class ApiError extends Error {
 
 function unwrap<T>(data: unknown, error: { message: string } | null): T {
   if (error) throw new ApiError("request_failed");
-  if (!data || typeof data !== "object" || Array.isArray(data)) throw new ApiError("request_failed");
+  if (!data || typeof data !== "object" || Array.isArray(data))
+    throw new ApiError("request_failed");
   const body = data as Record<string, unknown>;
   if (typeof body["error"] === "string") throw new ApiError(body["error"], body);
   return body as T;
 }
 
 export async function listStations(): Promise<Station[]> {
-  const { data, error } = await supabase.from("Station").select("stationId,name,code").order("name");
+  const { data, error } = await supabase
+    .from("Station")
+    .select("stationId,name,code")
+    .order("name");
   if (error) throw new ApiError("request_failed");
   return data;
 }
@@ -127,7 +131,9 @@ export async function myTickets(): Promise<Ticket[]> {
   return unwrap<{ tickets: Ticket[] }>(data, error).tickets;
 }
 
-export async function recordReceipt(ticketId: number): Promise<{ printedAt: string; fileName: string }> {
+export async function recordReceipt(
+  ticketId: number,
+): Promise<{ printedAt: string; fileName: string }> {
   const { data, error } = await supabase.rpc("record_receipt", { _ticket_id: ticketId });
   return unwrap(data, error);
 }
@@ -146,7 +152,10 @@ export async function rechargeBalance(
   userId: string,
   amount: number,
 ): Promise<{ balanceBefore: number; balanceAfter: number }> {
-  const { data, error } = await supabase.rpc("recharge_balance", { _user_id: userId, _amount: amount });
+  const { data, error } = await supabase.rpc("recharge_balance", {
+    _user_id: userId,
+    _amount: amount,
+  });
   return unwrap(data, error);
 }
 
@@ -189,7 +198,10 @@ export async function ticketsReport(
   return unwrap(data, error);
 }
 
-export async function saveReportExport(filters: ReportFilters, fileName: string): Promise<{ fileName: string }> {
+export async function saveReportExport(
+  filters: ReportFilters,
+  fileName: string,
+): Promise<{ fileName: string }> {
   const { data, error } = await supabase.rpc("save_report_export", {
     ...reportArgs(filters),
     _file_name: fileName,

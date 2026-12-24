@@ -7,7 +7,7 @@ import { LoadError } from "@/components/Notice";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { adminDashboard } from "@/lib/api";
-import { formatDate, formatMoney } from "@/lib/config";
+import { formatIsoDate, formatMoney, todayIso } from "@/lib/config";
 import { errorMessage } from "@/lib/messages";
 
 export const Route = createFileRoute("/_admin/admin/")({
@@ -36,10 +36,14 @@ function AdminDashboardPage() {
 
   return (
     <>
-      <PageHeader title="Dashboard" description={`Today, ${formatDate(new Date())}.`} />
+      <PageHeader title="Dashboard" description={`Today, ${formatIsoDate(todayIso())}.`} />
 
       {stats.isPending ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-busy="true" aria-label="Loading figures">
+        <div
+          className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+          aria-busy="true"
+          aria-label="Loading figures"
+        >
           {[0, 1, 2, 3].map((i) => (
             <Skeleton key={i} className="h-28 rounded-xl" />
           ))}
@@ -71,7 +75,11 @@ function AdminDashboardPage() {
               <item.icon aria-hidden="true" className="size-6 text-primary" strokeWidth={1.5} />
               <span className="mt-3 flex items-center gap-2 font-semibold">
                 {item.label}
-                <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-150 group-hover:translate-x-1" strokeWidth={1.5} />
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-150 group-hover:translate-x-1"
+                  strokeWidth={1.5}
+                />
               </span>
               <span className="mt-1 text-sm text-muted-foreground">{SHORTCUT_TEXT[item.to]}</span>
             </Link>

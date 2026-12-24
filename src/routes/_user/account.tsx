@@ -25,7 +25,9 @@ function AccountPage() {
           </div>
           <div>
             <dt className="text-sm text-muted-foreground">E-mail</dt>
-            <dd className="mt-0.5 font-semibold break-all">{me.email || "No e-mail on this account"}</dd>
+            <dd className="mt-0.5 font-semibold break-all">
+              {me.email || "No e-mail on this account"}
+            </dd>
           </div>
           <div className="border-t border-border pt-5">
             <dt className="text-sm text-muted-foreground">Balance</dt>
@@ -37,7 +39,11 @@ function AccountPage() {
           </div>
         </dl>
         <p className="mt-6 flex items-start gap-2 rounded-lg bg-secondary p-4 text-sm">
-          <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={1.5} />
+          <Info
+            aria-hidden="true"
+            className="mt-0.5 size-4 shrink-0 text-primary"
+            strokeWidth={1.5}
+          />
           <span>
             Balance is added by station staff. Pay at the counter and give them the e-mail of this
             account. There is no online payment.

@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { lovable } from "@/integrations/lovable-client";
 import { validateLogin } from "@/lib/validation";
 
-const DESCRIPTION = "Log in to Goo bye to book train tickets, view your tickets and print receipts.";
+const DESCRIPTION =
+  "Log in to Goo bye to book train tickets, view your tickets and print receipts.";
 
 interface LoginSearch {
   error?: string;

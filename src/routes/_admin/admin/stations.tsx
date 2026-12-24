@@ -10,7 +10,14 @@ import { LoadError } from "@/components/Notice";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { addStation, ApiError, listFares, listStations } from "@/lib/api";
 import { errorMessage } from "@/lib/messages";
 import { validateStation, type StationInput } from "@/lib/rules";
@@ -81,9 +88,16 @@ function StationsPage() {
 
   return (
     <>
-      <PageHeader title="Stations" description="Add a station and see the stations in the network." />
+      <PageHeader
+        title="Stations"
+        description="Add a station and see the stations in the network."
+      />
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <form noValidate onSubmit={onSubmit} className="space-y-5 rounded-xl border border-border bg-card p-5 sm:p-6">
+        <form
+          noValidate
+          onSubmit={onSubmit}
+          className="space-y-5 rounded-xl border border-border bg-card p-5 sm:p-6"
+        >
           <h2 className="text-xl">Add station</h2>
           <Field
             id="station-name"
@@ -109,7 +123,11 @@ function StationsPage() {
             {add.isPending ? "Adding…" : "Add station"}
           </Button>
           <p className="flex items-start gap-2 rounded-lg bg-secondary p-4 text-sm">
-            <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={1.5} />
+            <Info
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0 text-primary"
+              strokeWidth={1.5}
+            />
             <span>A new station appears for booking only after fares exist for it.</span>
           </p>
         </form>
@@ -123,7 +141,11 @@ function StationsPage() {
           ) : data.isError ? (
             <LoadError message={errorMessage(data.error)} onRetry={() => void data.refetch()} />
           ) : data.data.stations.length === 0 ? (
-            <EmptyState icon={MapPin} title="No stations yet" description="Add the first station with the form." />
+            <EmptyState
+              icon={MapPin}
+              title="No stations yet"
+              description="Add the first station with the form."
+            />
           ) : (
             <div className="overflow-x-auto rounded-xl border border-border bg-card">
               <Table>

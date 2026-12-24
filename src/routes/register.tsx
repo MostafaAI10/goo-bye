@@ -9,7 +9,8 @@ import { lovable } from "@/integrations/lovable-client";
 import { pendingName } from "@/lib/pending-name";
 import { validateRegister, type FieldErrors, type RegisterInput } from "@/lib/validation";
 
-const DESCRIPTION = "Create your Goo bye account to book local train tickets from your prepaid balance.";
+const DESCRIPTION =
+  "Create your Goo bye account to book local train tickets from your prepaid balance.";
 
 export const Route = createFileRoute("/register")({
   beforeLoad: ({ context }) => {

@@ -18,7 +18,10 @@ export function MessagePage({ code, title, description, actions }: MessagePagePr
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-navy px-4 py-16 text-navy-foreground">
       <RouteLines />
       <div className="relative max-w-md text-center">
-        <Link to="/" className="inline-block rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
+        <Link
+          to="/"
+          className="inline-block rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+        >
           <Logo tone="white" className="mx-auto h-10" />
         </Link>
         {code ? (

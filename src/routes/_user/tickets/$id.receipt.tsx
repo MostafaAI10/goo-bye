@@ -45,7 +45,9 @@ function ReceiptPage() {
     );
   }
   if (tickets.isError) {
-    return <LoadError message={errorMessage(tickets.error)} onRetry={() => void tickets.refetch()} />;
+    return (
+      <LoadError message={errorMessage(tickets.error)} onRetry={() => void tickets.refetch()} />
+    );
   }
   const ticket = tickets.data.find((t) => t.ticketId === ticketId);
   if (!ticket) {
@@ -103,7 +105,11 @@ function Receipt({ ticket, onExpired }: { ticket: Ticket; onExpired: () => void 
   return (
     <div className="mx-auto max-w-2xl">
       <div className="print:hidden">
-        <PageHeader title="Receipt" description="Print this receipt or save it as a PDF file." action={backLink} />
+        <PageHeader
+          title="Receipt"
+          description="Print this receipt or save it as a PDF file."
+          action={backLink}
+        />
         {issue.isError ? (
           <Notice tone="error" title="The receipt wasn't issued" className="mb-6">
             {errorMessage(issue.error)}
@@ -122,7 +128,9 @@ function Receipt({ ticket, onExpired }: { ticket: Ticket; onExpired: () => void 
 
         <div className="mt-6">
           <p className="text-xs font-medium text-muted-foreground">Ticket number</p>
-          <p className="font-mono text-2xl font-semibold tabular-nums break-all">{ticket.ticketNumber}</p>
+          <p className="font-mono text-2xl font-semibold tabular-nums break-all">
+            {ticket.ticketNumber}
+          </p>
         </div>
 
         <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -151,7 +159,12 @@ function Receipt({ ticket, onExpired }: { ticket: Ticket; onExpired: () => void 
           <Printer aria-hidden="true" strokeWidth={1.5} />
           Print
         </Button>
-        <Button size="lg" variant="outline" disabled={issue.isPending} onClick={() => issue.mutate("pdf")}>
+        <Button
+          size="lg"
+          variant="outline"
+          disabled={issue.isPending}
+          onClick={() => issue.mutate("pdf")}
+        >
           <Download aria-hidden="true" strokeWidth={1.5} />
           Download PDF
         </Button>

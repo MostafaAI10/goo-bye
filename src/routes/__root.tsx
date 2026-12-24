@@ -83,10 +83,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Goo bye | Local train tickets" },
-      { name: "description", content: "Book local train tickets online, pay from your prepaid balance and print your receipt." },
+      {
+        name: "description",
+        content:
+          "Book local train tickets online, pay from your prepaid balance and print your receipt.",
+      },
       { name: "author", content: "Goo bye" },
       { property: "og:title", content: "Goo bye | Local train tickets" },
-      { property: "og:description", content: "Book local train tickets online, pay from your prepaid balance and print your receipt." },
+      {
+        property: "og:description",
+        content:
+          "Book local train tickets online, pay from your prepaid balance and print your receipt.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
