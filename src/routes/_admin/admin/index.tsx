@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Banknote, MapPin, Ticket, Users } from "lucide-react";
 
+import { DashboardCharts } from "@/components/DashboardCharts";
 import { ADMIN_NAV } from "@/components/nav";
 import { LoadError } from "@/components/Notice";
 import { PageHeader } from "@/components/PageHeader";
@@ -63,6 +64,8 @@ function AdminDashboardPage() {
           ))}
         </dl>
       )}
+
+      <DashboardCharts />
 
       <h2 className="mt-10 text-xl">Tasks</h2>
       <ul className="mt-4 grid gap-4 md:grid-cols-3">
