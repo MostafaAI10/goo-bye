@@ -34,7 +34,6 @@ Price, balance and role checks run inside the database functions, and row level 
 
 - **Password and account lock (REG-1, REG-2, LOG-2 to LOG-6, SEC-1, SEC-2).** The password is entered on Lovable's hosted sign-in step. The app does not check the password rule or count failed attempts: `failedAttempts` and `lockedUntil` are not used.
 - **New stations have no fares.** As the SRS assumes (A-5, STN-5), fares are loaded in the database, so a station added in the app cannot be booked until its fares are added.
-- **PDF receipt text.** The PDF uses a built-in Latin font, so names written in Arabic will not render correctly.
 
 ## Database
 

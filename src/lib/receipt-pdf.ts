@@ -29,6 +29,39 @@ async function logoPng(): Promise<{ data: string; ratio: number } | null> {
   }
 }
 
+/** The built-in PDF fonts only draw Latin text; anything else (Arabic names) needs the browser. */
+export function needsBrowserText(text: string): boolean {
+  return /[^\u0020-\u00ff]/.test(text);
+}
+
+/**
+ * Draws text with the browser's own fonts, which shape and order Arabic correctly,
+ * and returns it as a picture with its size in millimetres.
+ */
+function textPicture(text: string, sizePt: number, maxWidth: number, color: readonly number[]) {
+  const pxPerMm = 12;
+  const fontPx = sizePt * 0.3528 * pxPerMm;
+  const font = `bold ${fontPx}px sans-serif`;
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+  context.font = font;
+  canvas.width = Math.ceil(context.measureText(text).width) + 4;
+  canvas.height = Math.ceil(fontPx * 1.5);
+  // Resizing a canvas clears its settings, so set them again.
+  context.font = font;
+  context.fillStyle = `rgb(${color.join(",")})`;
+  context.textBaseline = "alphabetic";
+  context.fillText(text, 2, fontPx);
+  const scale = Math.min(1, maxWidth / (canvas.width / pxPerMm));
+  return {
+    data: canvas.toDataURL("image/png"),
+    width: (canvas.width / pxPerMm) * scale,
+    height: (canvas.height / pxPerMm) * scale,
+    baseline: (fontPx / pxPerMm) * scale,
+  };
+}
+
 /** Builds the receipt as an A4 PDF file in the browser. */
 export async function buildReceiptPdf(ticket: Ticket, issuedAt: Date): Promise<Blob> {
   const { jsPDF } = await import("jspdf");
@@ -69,9 +102,18 @@ export async function buildReceiptPdf(ticket: Ticket, issuedAt: Date): Promise<B
     doc.setFont("helvetica", "bold");
     doc.setFontSize(12);
     doc.setTextColor(...navy);
-    const lines = doc.splitTextToSize(value, right - left - 50) as string[];
-    doc.text(lines, left + 50, y);
-    y += 6 + lines.length * 6;
+    const picture = needsBrowserText(value)
+      ? textPicture(value, 12, right - left - 50, navy)
+      : null;
+    if (picture) {
+      const { data, width, height, baseline } = picture;
+      doc.addImage(data, "PNG", left + 50, y - baseline, width, height);
+      y += 12;
+    } else {
+      const lines = doc.splitTextToSize(value, right - left - 50) as string[];
+      doc.text(lines, left + 50, y);
+      y += 6 + lines.length * 6;
+    }
   }
 
   doc.setDrawColor(...gray);
