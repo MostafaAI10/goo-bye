@@ -7,8 +7,16 @@ import { cn } from "@/lib/utils";
 const TONES = {
   info: { icon: Info, box: "border-input bg-secondary", iconColor: "text-primary" },
   success: { icon: CircleCheck, box: "border-success bg-success/15", iconColor: "text-foreground" },
-  warning: { icon: TriangleAlert, box: "border-warning bg-warning/15", iconColor: "text-foreground" },
-  error: { icon: CircleAlert, box: "border-destructive bg-destructive/10", iconColor: "text-destructive" },
+  warning: {
+    icon: TriangleAlert,
+    box: "border-warning bg-warning/15",
+    iconColor: "text-foreground",
+  },
+  error: {
+    icon: CircleAlert,
+    box: "border-destructive bg-destructive/10",
+    iconColor: "text-destructive",
+  },
 } as const;
 
 /** Inline message with an icon and a label, so the meaning never depends on colour alone. */
@@ -29,7 +37,11 @@ export function Notice({
       role={tone === "error" || tone === "warning" ? "alert" : "status"}
       className={cn("flex items-start gap-3 rounded-xl border p-4 text-sm", box, className)}
     >
-      <Icon aria-hidden="true" className={cn("mt-0.5 size-5 shrink-0", iconColor)} strokeWidth={1.5} />
+      <Icon
+        aria-hidden="true"
+        className={cn("mt-0.5 size-5 shrink-0", iconColor)}
+        strokeWidth={1.5}
+      />
       <div className="min-w-0">
         {title ? <p className="font-semibold">{title}</p> : null}
         {children ? <div className={title ? "mt-1" : undefined}>{children}</div> : null}

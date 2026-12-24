@@ -101,9 +101,16 @@ function RechargePage() {
 
   return (
     <div className="max-w-3xl">
-      <PageHeader title="Recharge balance" description="Find a passenger, then add the amount they paid at the counter." />
+      <PageHeader
+        title="Recharge balance"
+        description="Find a passenger, then add the amount they paid at the counter."
+      />
 
-      <form noValidate onSubmit={onSearch} className="rounded-xl border border-border bg-card p-5 sm:p-6">
+      <form
+        noValidate
+        onSubmit={onSearch}
+        className="rounded-xl border border-border bg-card p-5 sm:p-6"
+      >
         <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
           <Field
             id="user-search"
@@ -126,7 +133,10 @@ function RechargePage() {
         {search.isPending ? (
           <Skeleton className="h-24 rounded-xl" />
         ) : search.isError ? (
-          <LoadError message={errorMessage(search.error)} onRetry={() => search.mutate(query.trim())} />
+          <LoadError
+            message={errorMessage(search.error)}
+            onRetry={() => search.mutate(query.trim())}
+          />
         ) : search.data && !user ? (
           search.data.length === 0 ? (
             <EmptyState
@@ -146,10 +156,16 @@ function RechargePage() {
                       className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-xl border border-border bg-card p-4 text-left transition-colors duration-150 hover:border-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <span className="min-w-0">
-                        <span className="block truncate font-semibold">{found.fullName || "No name yet"}</span>
-                        <span className="block truncate text-sm text-muted-foreground">{found.email}</span>
+                        <span className="block truncate font-semibold">
+                          {found.fullName || "No name yet"}
+                        </span>
+                        <span className="block truncate text-sm text-muted-foreground">
+                          {found.email}
+                        </span>
                       </span>
-                      <span className="font-semibold tabular-nums">{formatMoney(found.balance)}</span>
+                      <span className="font-semibold tabular-nums">
+                        {formatMoney(found.balance)}
+                      </span>
                     </button>
                   </li>
                 ))}
@@ -160,7 +176,10 @@ function RechargePage() {
       </div>
 
       {user ? (
-        <section aria-labelledby="passenger-heading" className="rounded-xl border border-border bg-card p-5 shadow-raised sm:p-6">
+        <section
+          aria-labelledby="passenger-heading"
+          className="rounded-xl border border-border bg-card p-5 shadow-raised sm:p-6"
+        >
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
             <div className="min-w-0">
               <h2 id="passenger-heading" className="truncate text-xl">
@@ -170,7 +189,9 @@ function RechargePage() {
             </div>
             <div className="text-right">
               <p className="text-xs font-medium text-muted-foreground">Current balance</p>
-              <p className="font-display text-2xl font-bold tabular-nums">{formatMoney(user.balance)}</p>
+              <p className="font-display text-2xl font-bold tabular-nums">
+                {formatMoney(user.balance)}
+              </p>
             </div>
           </div>
 
@@ -181,7 +202,11 @@ function RechargePage() {
             </Notice>
           ) : null}
 
-          <form noValidate onSubmit={onAmount} className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
+          <form
+            noValidate
+            onSubmit={onAmount}
+            className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start"
+          >
             <Field
               id="amount"
               label={`Amount to add (${CURRENCY})`}
@@ -202,15 +227,25 @@ function RechargePage() {
             <Skeleton className="mt-3 h-20 rounded-lg" />
           ) : history.isError ? (
             <div className="mt-3">
-              <LoadError message={errorMessage(history.error)} onRetry={() => void history.refetch()} />
+              <LoadError
+                message={errorMessage(history.error)}
+                onRetry={() => void history.refetch()}
+              />
             </div>
           ) : history.data.length === 0 ? (
-            <p className="mt-3 text-sm text-muted-foreground">No recharges yet for this passenger.</p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              No recharges yet for this passenger.
+            </p>
           ) : (
             <ul className="mt-3 divide-y divide-border rounded-lg border border-border">
               {history.data.map((log) => (
-                <li key={log.logId} className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 px-4 py-3 text-sm">
-                  <span className="text-muted-foreground">{formatDateTime(new Date(log.date))}</span>
+                <li
+                  key={log.logId}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 px-4 py-3 text-sm"
+                >
+                  <span className="text-muted-foreground">
+                    {formatDateTime(new Date(log.date))}
+                  </span>
                   <span className="text-right tabular-nums">
                     <span className="font-semibold">+{formatMoney(log.amount)}</span>
                     <span className="block text-xs text-muted-foreground">
@@ -229,9 +264,11 @@ function RechargePage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Confirm recharge</AlertDialogTitle>
             <AlertDialogDescription className="text-base text-foreground">
-              Add <strong className="tabular-nums">{formatMoney(pending ?? 0)}</strong> to {who}'s balance?
-              New balance:{" "}
-              <strong className="tabular-nums">{formatMoney((user?.balance ?? 0) + (pending ?? 0))}</strong>
+              Add <strong className="tabular-nums">{formatMoney(pending ?? 0)}</strong> to {who}'s
+              balance? New balance:{" "}
+              <strong className="tabular-nums">
+                {formatMoney((user?.balance ?? 0) + (pending ?? 0))}
+              </strong>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

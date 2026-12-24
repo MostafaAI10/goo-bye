@@ -55,12 +55,19 @@ export function StationSelect({
             <span className={cn("truncate", !selected && "text-muted-foreground")}>
               {selected ? `${selected.name} (${selected.code})` : "Choose a station"}
             </span>
-            <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.5} />
+            <ChevronsUpDown
+              aria-hidden="true"
+              className="size-4 shrink-0 text-muted-foreground"
+              strokeWidth={1.5}
+            />
           </button>
         </PopoverTrigger>
         <PopoverContent align="start" className="w-(--radix-popover-trigger-width) rounded-xl p-0">
           <Command>
-            <CommandInput placeholder="Search stations" aria-label={`Search ${label.toLowerCase()}`} />
+            <CommandInput
+              placeholder="Search stations"
+              aria-label={`Search ${label.toLowerCase()}`}
+            />
             <CommandList>
               <CommandEmpty>No station matches.</CommandEmpty>
               <CommandGroup>
@@ -76,7 +83,10 @@ export function StationSelect({
                   >
                     <Check
                       aria-hidden="true"
-                      className={cn("size-4 text-primary", station.stationId === value ? "opacity-100" : "opacity-0")}
+                      className={cn(
+                        "size-4 text-primary",
+                        station.stationId === value ? "opacity-100" : "opacity-0",
+                      )}
                       strokeWidth={1.5}
                     />
                     <span className="truncate">{station.name}</span>
@@ -89,7 +99,10 @@ export function StationSelect({
         </PopoverContent>
       </Popover>
       {error ? (
-        <p id={`${id}-error`} className="flex items-start gap-1.5 text-sm font-medium text-destructive">
+        <p
+          id={`${id}-error`}
+          className="flex items-start gap-1.5 text-sm font-medium text-destructive"
+        >
           <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} />
           <span>{error}</span>
         </p>

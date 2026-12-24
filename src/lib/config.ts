@@ -34,8 +34,16 @@ export function formatDateTime(date: Date): string {
   return `${formatDate(date)}, ${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
-/** Today as "YYYY-MM-DD" in the visitor's own time zone. */
+/** The network's time zone. The database dates tickets with the same one (app_today). */
+export const TIME_ZONE = "Africa/Cairo";
+
+/** Today as "YYYY-MM-DD" on the network's clock, whatever the visitor's time zone is. */
 export function todayIso(now: Date = new Date()): string {
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  // The "en-CA" locale writes dates as YYYY-MM-DD.
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
 }

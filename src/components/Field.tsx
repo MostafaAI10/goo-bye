@@ -18,8 +18,9 @@ interface FieldProps extends InputHTMLAttributes<HTMLInputElement> {
 export const Field = forwardRef<HTMLInputElement, FieldProps>(
   ({ id, label, hint, error, trailing, className, ...props }, ref) => {
     const describedBy =
-      [error ? `${id}-error` : null, hint && !error ? `${id}-hint` : null].filter(Boolean).join(" ") ||
-      undefined;
+      [error ? `${id}-error` : null, hint && !error ? `${id}-hint` : null]
+        .filter(Boolean)
+        .join(" ") || undefined;
     return (
       <div className="space-y-2">
         <Label htmlFor={id} className="text-sm font-semibold text-foreground">
@@ -34,7 +35,8 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(
             className={cn(
               "h-12 rounded-lg border-input bg-card px-4 text-base shadow-none transition-colors duration-150 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring md:text-base",
               trailing && "pr-12",
-              error && "border-destructive focus-visible:border-destructive focus-visible:ring-destructive",
+              error &&
+                "border-destructive focus-visible:border-destructive focus-visible:ring-destructive",
               className,
             )}
             {...props}
@@ -44,7 +46,10 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(
           ) : null}
         </div>
         {error ? (
-          <p id={`${id}-error`} className="flex items-start gap-1.5 text-sm font-medium text-destructive">
+          <p
+            id={`${id}-error`}
+            className="flex items-start gap-1.5 text-sm font-medium text-destructive"
+          >
             <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} />
             <span>{error}</span>
           </p>

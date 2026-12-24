@@ -45,7 +45,9 @@ export function SessionWatcher({ serverUserId }: { serverUserId: string | null }
       if (ended || !last || Date.now() - last < IDLE_MS) return;
       ended = true;
       window.localStorage.removeItem(ACTIVITY_KEY);
-      void lovable.auth.signOut({ callbackURL: "/login?ended=idle" }).then(() => router.invalidate());
+      void lovable.auth
+        .signOut({ callbackURL: "/login?ended=idle" })
+        .then(() => router.invalidate());
     };
     if (!readLast()) touch();
     check();

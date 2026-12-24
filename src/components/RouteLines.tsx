@@ -16,7 +16,12 @@ export function RouteLines({ className }: { className?: string }) {
         <path d="M380 240 V600" />
         <path d="M880 120 L980 20" />
       </g>
-      <g className="stroke-success/30" strokeWidth="1.5" strokeDasharray="2 10" strokeLinecap="round">
+      <g
+        className="stroke-success/30"
+        strokeWidth="1.5"
+        strokeDasharray="2 10"
+        strokeLinecap="round"
+      >
         <path d="M-20 520 H420 L520 420 H900 L1000 520 H1220" />
       </g>
       <g className="fill-primary/40">

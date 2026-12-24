@@ -20,10 +20,29 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { listStations, saveReportExport, ticketsReport, type ReportFilters, type ReportRow } from "@/lib/api";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  listStations,
+  saveReportExport,
+  ticketsReport,
+  type ReportFilters,
+  type ReportRow,
+} from "@/lib/api";
 import { CURRENCY, formatIsoDate, formatMoney, todayIso } from "@/lib/config";
 import { downloadBlob } from "@/lib/download";
 import { errorMessage } from "@/lib/messages";
@@ -58,12 +77,31 @@ export const Route = createFileRoute("/_admin/admin/reports")({
 });
 
 const ALL = "all";
-const selectTrigger = "h-12 w-full rounded-lg border-input bg-card px-4 text-base shadow-none focus:ring-2 focus:ring-ring";
+const selectTrigger =
+  "h-12 w-full rounded-lg border-input bg-card px-4 text-base shadow-none focus:ring-2 focus:ring-ring";
 
 function toCsv(rows: ReportRow[]): string {
-  const header = ["Ticket number", "Passenger", "Source", "Destination", "Travel date", "Class", "Trip type", `Price (${CURRENCY})`];
+  const header = [
+    "Ticket number",
+    "Passenger",
+    "Source",
+    "Destination",
+    "Travel date",
+    "Class",
+    "Trip type",
+    `Price (${CURRENCY})`,
+  ];
   const lines = rows.map((r) =>
-    [r.ticketNumber, r.passenger, r.source, r.destination, r.travelDate, r.ticketClass, r.tripType, r.totalPrice.toFixed(2)]
+    [
+      r.ticketNumber,
+      r.passenger,
+      r.source,
+      r.destination,
+      r.travelDate,
+      r.ticketClass,
+      r.tripType,
+      r.totalPrice.toFixed(2),
+    ]
       .map(csvCell)
       .join(","),
   );
@@ -76,7 +114,9 @@ function ReportsPage() {
   const [from, setFrom] = useState(search.from ?? todayIso());
   const [to, setTo] = useState(search.to ?? todayIso());
   const [station, setStation] = useState(search.station ? String(search.station) : ALL);
-  const [cls, setCls] = useState(search.cls === "First" || search.cls === "Second" ? search.cls : ALL);
+  const [cls, setCls] = useState(
+    search.cls === "First" || search.cls === "Second" ? search.cls : ALL,
+  );
   const [rangeError, setRangeError] = useState<string | null>(null);
   const [confirmExport, setConfirmExport] = useState(false);
 
@@ -104,7 +144,10 @@ function ReportsPage() {
       const fileName = `tickets-report_${applied.from}_${applied.to}.csv`;
       const saved = await saveReportExport(applied, fileName);
       // The byte order mark lets spreadsheet apps read names with accents.
-      return { blob: new Blob(["\ufeff", toCsv(report.data.rows)], { type: "text/csv;charset=utf-8" }), fileName: saved.fileName };
+      return {
+        blob: new Blob(["\ufeff", toCsv(report.data.rows)], { type: "text/csv;charset=utf-8" }),
+        fileName: saved.fileName,
+      };
     },
     onSuccess: ({ blob, fileName }) => {
       downloadBlob(blob, fileName);
@@ -134,12 +177,33 @@ function ReportsPage() {
 
   return (
     <>
-      <PageHeader title="Tickets report" description="Tickets processed in a date range, with totals. Filter by station or class if you need to." />
+      <PageHeader
+        title="Tickets report"
+        description="Tickets processed in a date range, with totals. Filter by station or class if you need to."
+      />
 
-      <form noValidate onSubmit={onSubmit} className="rounded-xl border border-border bg-card p-5 sm:p-6">
+      <form
+        noValidate
+        onSubmit={onSubmit}
+        className="rounded-xl border border-border bg-card p-5 sm:p-6"
+      >
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          <Field id="date-from" label="Date from" type="date" value={from} max="9999-12-31" onChange={(e) => setFrom(e.target.value)} />
-          <Field id="date-to" label="Date to" type="date" value={to} max="9999-12-31" onChange={(e) => setTo(e.target.value)} />
+          <Field
+            id="date-from"
+            label="Date from"
+            type="date"
+            value={from}
+            max="9999-12-31"
+            onChange={(e) => setFrom(e.target.value)}
+          />
+          <Field
+            id="date-to"
+            label="Date to"
+            type="date"
+            value={to}
+            max="9999-12-31"
+            onChange={(e) => setTo(e.target.value)}
+          />
           <div className="space-y-2">
             <Label htmlFor="station-filter" className="text-sm font-semibold">
               Station (optional)
@@ -219,17 +283,25 @@ function ReportsPage() {
             <dl className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-border bg-card p-5">
                 <dt className="text-sm text-muted-foreground">Total tickets</dt>
-                <dd className="mt-2 font-display text-[2rem] leading-none font-bold tabular-nums">{report.data.totalTickets}</dd>
+                <dd className="mt-2 font-display text-[2rem] leading-none font-bold tabular-nums">
+                  {report.data.totalTickets}
+                </dd>
               </div>
               <div className="rounded-xl border border-success bg-success/15 p-5">
                 <dt className="text-sm text-muted-foreground">Total money</dt>
-                <dd className="mt-2 font-display text-[2rem] leading-none font-bold tabular-nums">{formatMoney(report.data.totalMoney)}</dd>
+                <dd className="mt-2 font-display text-[2rem] leading-none font-bold tabular-nums">
+                  {formatMoney(report.data.totalMoney)}
+                </dd>
               </div>
             </dl>
 
             {report.data.rows.length === 0 ? (
               <div className="mt-6">
-                <EmptyState icon={SearchX} title="No results" description="No tickets match these filters. Try a wider date range or remove a filter." />
+                <EmptyState
+                  icon={SearchX}
+                  title="No results"
+                  description="No tickets match these filters. Try a wider date range or remove a filter."
+                />
               </div>
             ) : (
               <>
@@ -250,14 +322,20 @@ function ReportsPage() {
                     <TableBody>
                       {report.data.rows.map((row) => (
                         <TableRow key={row.ticketId} className="even:bg-secondary/50">
-                          <TableCell className="font-mono tabular-nums">{row.ticketNumber}</TableCell>
+                          <TableCell className="font-mono tabular-nums">
+                            {row.ticketNumber}
+                          </TableCell>
                           <TableCell className="max-w-48 truncate">{row.passenger}</TableCell>
                           <TableCell>{row.source}</TableCell>
                           <TableCell>{row.destination}</TableCell>
-                          <TableCell className="whitespace-nowrap">{formatIsoDate(row.travelDate)}</TableCell>
+                          <TableCell className="whitespace-nowrap">
+                            {formatIsoDate(row.travelDate)}
+                          </TableCell>
                           <TableCell>{row.ticketClass}</TableCell>
                           <TableCell className="whitespace-nowrap">{row.tripType}</TableCell>
-                          <TableCell className="text-right font-semibold whitespace-nowrap tabular-nums">{formatMoney(row.totalPrice)}</TableCell>
+                          <TableCell className="text-right font-semibold whitespace-nowrap tabular-nums">
+                            {formatMoney(row.totalPrice)}
+                          </TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -265,7 +343,8 @@ function ReportsPage() {
                 </div>
                 {report.data.rows.length < report.data.totalTickets ? (
                   <p className="mt-3 text-sm text-muted-foreground">
-                    Showing the newest {report.data.rows.length} of {report.data.totalTickets} tickets. The totals cover all of them; narrow the dates to list the rest.
+                    Showing the newest {report.data.rows.length} of {report.data.totalTickets}{" "}
+                    tickets. The totals cover all of them; narrow the dates to list the rest.
                   </p>
                 ) : null}
               </>
@@ -279,7 +358,8 @@ function ReportsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Export this report?</AlertDialogTitle>
             <AlertDialogDescription className="text-base text-foreground">
-              A CSV file with {report.data?.rows.length ?? 0} tickets will be downloaded, and the export is saved in the records.
+              A CSV file with {report.data?.rows.length ?? 0} tickets will be downloaded, and the
+              export is saved in the records.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

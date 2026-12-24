@@ -11,7 +11,7 @@ import { TicketCard } from "@/components/TicketCard";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError, bookTicket, listFares, listStations, type Ticket } from "@/lib/api";
-import { formatDate, formatMoney } from "@/lib/config";
+import { formatIsoDate, formatMoney, todayIso } from "@/lib/config";
 import { errorMessage } from "@/lib/messages";
 import { missingAmount, totalPrice, type TicketClass, type TripType } from "@/lib/rules";
 import { cn } from "@/lib/utils";
@@ -77,23 +77,34 @@ function BookPage() {
   const ready = source !== null && destination !== null && !sameStation;
   const nameOf = (id: number | null) => stations.find((s) => s.stationId === id)?.name ?? "";
 
-  const change = <T,>(setter: (value: T) => void) => (value: T) => {
-    requestId.current = null;
-    booking.reset();
-    setter(value);
-  };
+  const change =
+    <T,>(setter: (value: T) => void) =>
+    (value: T) => {
+      requestId.current = null;
+      booking.reset();
+      setter(value);
+    };
 
   const booking = useMutation({
     mutationFn: () => {
       if (source === null || destination === null) throw new ApiError("invalid_input");
       requestId.current ??= crypto.randomUUID();
-      return bookTicket({ source, destination, tripType, ticketClass, requestId: requestId.current });
+      return bookTicket({
+        source,
+        destination,
+        tripType,
+        ticketClass,
+        requestId: requestId.current,
+      });
     },
     onSuccess: async (result) => {
       requestId.current = null;
       setBooked(result);
       toast.success("Ticket booked");
-      await Promise.all([router.invalidate(), queryClient.invalidateQueries({ queryKey: ["my-tickets"] })]);
+      await Promise.all([
+        router.invalidate(),
+        queryClient.invalidateQueries({ queryKey: ["my-tickets"] }),
+      ]);
     },
     onError: async (error) => {
       toast.error(errorMessage(error));
@@ -144,10 +155,17 @@ function BookPage() {
 
   return (
     <>
-      <PageHeader title="Book ticket" description="Choose your stations, trip type and class. You'll see the price before you pay." />
+      <PageHeader
+        title="Book ticket"
+        description="Choose your stations, trip type and class. You'll see the price before you pay."
+      />
 
       {data.isPending ? (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" aria-busy="true" aria-label="Loading stations">
+        <div
+          className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+          aria-busy="true"
+          aria-label="Loading stations"
+        >
           <Skeleton className="h-96 rounded-xl" />
           <Skeleton className="h-64 rounded-xl" />
         </div>
@@ -166,7 +184,13 @@ function BookPage() {
             <fieldset className="space-y-5">
               <legend className="mb-4 font-display text-xl font-bold">1. Stations</legend>
               <div className="grid gap-5 sm:grid-cols-2">
-                <StationSelect id="source" label="Source station" stations={stations} value={source} onChange={change(setSource)} />
+                <StationSelect
+                  id="source"
+                  label="Source station"
+                  stations={stations}
+                  value={source}
+                  onChange={change(setSource)}
+                />
                 <StationSelect
                   id="destination"
                   label="Destination station"
@@ -216,7 +240,11 @@ function BookPage() {
                     <span className="flex items-center justify-between font-semibold">
                       {item.value} class
                       {ticketClass === item.value ? (
-                        <CircleCheck aria-hidden="true" className="size-5 text-primary" strokeWidth={1.5} />
+                        <CircleCheck
+                          aria-hidden="true"
+                          className="size-5 text-primary"
+                          strokeWidth={1.5}
+                        />
                       ) : null}
                     </span>
                     <span className="text-sm text-muted-foreground">{item.text}</span>
@@ -247,7 +275,11 @@ function BookPage() {
               <>
                 <p className="mt-4 flex flex-wrap items-center gap-2 font-display text-xl font-bold">
                   {nameOf(source)}
-                  <ArrowRight aria-hidden="true" className="size-5 text-primary" strokeWidth={1.5} />
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-5 text-primary"
+                    strokeWidth={1.5}
+                  />
                   <span className="sr-only">to</span>
                   {nameOf(destination)}
                 </p>
@@ -255,7 +287,7 @@ function BookPage() {
                   {[
                     ["Trip type", tripType],
                     ["Class", `${ticketClass} class`],
-                    ["Travel date", formatDate(new Date())],
+                    ["Travel date", formatIsoDate(todayIso())],
                     ["Your balance", formatMoney(me.balance)],
                   ].map(([label, value]) => (
                     <div key={label} className="flex items-center justify-between gap-4">
@@ -277,8 +309,9 @@ function BookPage() {
                   </Notice>
                 ) : missing > 0 ? (
                   <Notice tone="warning" title="Low balance" className="mt-5">
-                    You need <strong className="tabular-nums">{formatMoney(missing)}</strong> more to
-                    book this ticket. Ask station staff to top up your balance. Nothing was charged.
+                    You need <strong className="tabular-nums">{formatMoney(missing)}</strong> more
+                    to book this ticket. Ask station staff to top up your balance. Nothing was
+                    charged.
                   </Notice>
                 ) : null}
 
@@ -291,7 +324,13 @@ function BookPage() {
                   >
                     {booking.isPending ? "Booking…" : "Confirm booking"}
                   </Button>
-                  <Button size="lg" variant="outline" className="flex-1" disabled={booking.isPending} onClick={reset}>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="flex-1"
+                    disabled={booking.isPending}
+                    onClick={reset}
+                  >
                     Decline
                   </Button>
                 </div>

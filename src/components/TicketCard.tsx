@@ -58,20 +58,36 @@ export function TicketCard({
         </div>
         <div className="min-w-0 text-right">
           <p className="text-xs font-medium text-muted-foreground">To</p>
-          <p className="truncate font-display text-xl font-bold sm:text-2xl">{ticket.destination}</p>
+          <p className="truncate font-display text-xl font-bold sm:text-2xl">
+            {ticket.destination}
+          </p>
           <p className="text-sm text-muted-foreground">{ticket.destinationCode}</p>
         </div>
       </div>
 
       <div className="relative my-5 border-t border-dashed border-input">
-        <span aria-hidden="true" className={cn("absolute -left-8 -top-3 size-6 rounded-full border border-border sm:-left-9", notchClassName)} />
-        <span aria-hidden="true" className={cn("absolute -right-8 -top-3 size-6 rounded-full border border-border sm:-right-9", notchClassName)} />
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute -left-8 -top-3 size-6 rounded-full border border-border sm:-left-9",
+            notchClassName,
+          )}
+        />
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute -right-8 -top-3 size-6 rounded-full border border-border sm:-right-9",
+            notchClassName,
+          )}
+        />
       </div>
 
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
         <div className="col-span-2 sm:col-span-1">
           <dt className="text-xs font-medium text-muted-foreground">Ticket number</dt>
-          <dd className="font-mono text-sm font-semibold tabular-nums break-all">{ticket.ticketNumber}</dd>
+          <dd className="font-mono text-sm font-semibold tabular-nums break-all">
+            {ticket.ticketNumber}
+          </dd>
         </div>
         <div>
           <dt className="text-xs font-medium text-muted-foreground">Travel date</dt>
@@ -79,7 +95,9 @@ export function TicketCard({
         </div>
         <div className="text-right sm:text-left">
           <dt className="text-xs font-medium text-muted-foreground">Price</dt>
-          <dd className="font-display text-xl font-bold tabular-nums">{formatMoney(ticket.totalPrice)}</dd>
+          <dd className="font-display text-xl font-bold tabular-nums">
+            {formatMoney(ticket.totalPrice)}
+          </dd>
         </div>
       </dl>
 

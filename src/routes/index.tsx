@@ -212,19 +212,19 @@ function Index() {
         </section>
 
         {me ? null : (
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-xl bg-primary p-8 text-primary-foreground md:flex-row md:items-center">
-            <div>
-              <h2 className="text-2xl">Ready for your next trip?</h2>
-              <p className="mt-2 text-primary-foreground/90">
-                Create your account now and ask station staff to top up your balance.
-              </p>
+          <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+            <div className="flex flex-col items-start justify-between gap-6 rounded-xl bg-primary p-8 text-primary-foreground md:flex-row md:items-center">
+              <div>
+                <h2 className="text-2xl">Ready for your next trip?</h2>
+                <p className="mt-2 text-primary-foreground/90">
+                  Create your account now and ask station staff to top up your balance.
+                </p>
+              </div>
+              <Button asChild size="lg" variant="success" className="shrink-0">
+                <Link to="/register">Create account</Link>
+              </Button>
             </div>
-            <Button asChild size="lg" variant="success" className="shrink-0">
-              <Link to="/register">Create account</Link>
-            </Button>
-          </div>
-        </section>
+          </section>
         )}
       </main>
 
